@@ -16,11 +16,19 @@ public class ProjectService {
         this.projectRepository = projectRepository;
     }
 
+    // Create a new project
+    public Project createProject(Project project) {
+        return projectRepository.save(project);
+    }
+
+    // Get all projects
     public List<Project> getAllProjects() {
         return projectRepository.findAll();
     }
 
-    public Project createProject(Project project) {
-        return projectRepository.save(project);
+    // Get project by ID
+    public Project getProjectById(Long id) {
+        return projectRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Project not found"));
     }
 }
