@@ -31,4 +31,22 @@ public class ProjectService {
         return projectRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Project not found"));
     }
+    public Project updateProject(Long id, Project updatedProject) {
+
+    Project existingProject = projectRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Project not found"));
+
+    existingProject.setName(updatedProject.getName());
+    existingProject.setDescription(updatedProject.getDescription());
+
+    return projectRepository.save(existingProject);
+}
+    // Delete project
+public void deleteProject(Long id) {
+
+    Project existingProject = projectRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Project not found"));
+
+    projectRepository.delete(existingProject);
+}
 }
